@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Запись на обследование Клиника "Здоровье+"</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<h1>Запись на комплесное медициноское обследование</h1>
+<p>Заполните форму для записи в клинике "Здоровье+"</p>
+
+<form method="post" action="https://healthplus-clinic.ru/appointment/submit" autocomplete="off" novalidate>
+    <fieldset>
+        <legend>Персональные данные пациента</legend>
+        <label>ФИО:</label><br><br>
+        <input placeholder="Иванов Иван Иванович" required><br>
+        <br><label>Дата рождкния:</label>
+        <input type="date" step="1" min="1" max="100" value="10" id="age" name="age"/><br>
+
+        <br><label>Пол:</label>
+        <div class="radio-group">
+            <input type="radio" id="male" name="gender" value="male" checked>
+            <label for="male">Мужской</label>
+
+            <input type="radio" id="female" name="gender" value="female">
+            <label for="female">Женский</label>
+        </div>
+        <label for="email" class="required">Email:</label><br><br>
+        <input type="email" id="email" name="email" autocomplete="on" required>
+        <br><label for="phone">Телефон:</label><br><br>
+        <input type="tel" id="phone" name="phone" placeholder="+7 (XXX) XXX-XX-XX">
+        <br><label>Город проживания:</label><br><br>
+        <select id="city" name="city" required>
+            <option value="" disabled selected>Выберите ваш город</option>
+            <option value="moscow">Москва</option>
+            <option value="spb">Санкт-Петербург</option>
+            <option value="ekb">Екатеринбург</option>
+            <option value="novosibirsk">Новосибирск</option>
+            <option value="kazan">Томск</option>
+            <option value="other">Северск</option>
+        </select>
+    </fieldset>
+    <fieldset>
+        <legend>Параметры обследования</legend>
+        <label for="visit-date" class="required">Желаемая дата визита:</label>
+        <input type="datetime-local" id="visit-date" name="visit-date" required>
+
+        <label>Выберите дополнительные анализы:</label>
+        <div class="checkbox-group">
+            <input type="checkbox" id="analysis1" name="analysis" value="biochemistry">
+            <label for="analysis1">Биохимия крови</label><br>
+
+            <input type="checkbox" id="analysis2" name="analysis" value="hormones">
+            <label for="analysis2">Гормональный профиль</label><br>
+
+            <input type="checkbox" id="analysis3" name="analysis" value="oncomarkers">
+            <label for="analysis3">Онкомаркеры</label><br>
+
+            <input type="checkbox" id="analysis4" name="analysis" value="genetic">
+            <label for="analysis4">Генетический скрининг</label><br>
+
+            <input type="checkbox" id="analysis5" name="analysis" value="allergy">
+            <label for="analysis5">Аллергопробы</label>
+        </div>
+
+        <label for="budget">Бюджет на обследование (руб.):</label>
+        <input type="range" id="budget" name="budget" min="5000" max="50000" step="1000" list="budget-options">
+        <datalist id="budget-options">
+            <option value="10000" label="Базовый"></option>
+            <option value="25000" label="Стандарт"></option>
+            <option value="40000" label="Премиум"></option>
+        </datalist>
+        <div class="range-labels">
+            <span>5000</span>
+            <span>50000</span>
+        </div>
+
+        <label for="doctor" class="required">Выберите врача-терапевта:</label>
+        <select id="doctor" name="doctor" required>
+            <optgroup label="Стаж 1-5 лет">
+                <option value="petrov">Петров А.В.</option>
+                <option value="sidorova">Сидорова Е.К.</option>
+            </optgroup>
+            <optgroup label="Стаж 5-10 лет">
+                <option value="ivanova">Иванова О.П.</option>
+                <option value="kozlov">Козлов Д.С.</option>
+            </optgroup>
+            <optgroup label="Стаж более 10 лет">
+                <option value="smirnov">Смирнов В.И.</option>
+                <option value="popova">Попова Н.Е.</option>
+            </optgroup>
+        </select>
+    </fieldset>
+    <fieldset>
+        <legend>Дополнительная информация</legend>
+
+        <label for="allergies">Аллергии и хронические заболевания:</label><br><br>
+        <textarea id="allergies" name="allergies" cols="50" rows="5" placeholder="Укажите, если есть..."></textarea>
+
+        <br><br> <label for="robe-color">Предпочтительный цвет халата медсестры:</label><br><br>
+        <input type="color" id="robe-color" name="robe-color" list="color-options" value="#ffffff">
+        <datalist id="color-options">
+            <option value="#3498db">Синий</option>
+            <option value="#27ae60">Зеленый</option>
+            <option value="#e84393">Розовый</option>
+            <option value="#f39c12">Бежевый</option>
+            <option value="#ffffff">Белый</option>
+        </datalist>
+
+        <br><br><label for="referral">Загрузка направления от другого врача (опционально):</label><br><br>
+        <input type="file" id="referral" name="referral" accept=".pdf">
+    </fieldset>
+
+
+    <button type="submit">Записаться на обследование</button>
+    <input type="reset" value="Очистить форму">
+
+</form>
+
+</body>
+</html>
